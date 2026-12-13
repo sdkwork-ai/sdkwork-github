@@ -10,34 +10,87 @@
     "domain": "github",
     "capability": "integration",
     "surface": "workspace",
-    "languages": ["rust", "typescript"],
+    "languages": [
+      "rust",
+      "typescript"
+    ],
     "generated": false,
     "private": false,
-    "manifests": ["Cargo.toml", "package.json", "agent.workflow.json", "specs/topology.spec.json"]
+    "manifests": [
+      "Cargo.toml",
+      "package.json",
+      "agent.workflow.json",
+      "specs/topology.spec.json"
+    ]
   },
   "canonicalSpecs": [
-    { "file": "README.md", "path": "../sdkwork-specs/README.md", "purpose": "SDKWork root standards entrypoint." },
-    { "file": "WEB_FRAMEWORK_SPEC.md", "path": "../sdkwork-specs/WEB_FRAMEWORK_SPEC.md", "purpose": "Mandatory sdkwork-web-framework integration." },
-    { "file": "DATABASE_FRAMEWORK_SPEC.md", "path": "../sdkwork-specs/DATABASE_FRAMEWORK_SPEC.md", "purpose": "Database lifecycle and SPI." },
-    { "file": "DEPLOYMENT_SPEC.md", "path": "../sdkwork-specs/DEPLOYMENT_SPEC.md", "purpose": "Deployment profile parity." },
-    { "file": "GITHUB_WORKFLOW_SPEC.md", "path": "../sdkwork-specs/GITHUB_WORKFLOW_SPEC.md", "purpose": "Packaging workflow." },
-    { "file": "TEST_SPEC.md", "path": "../sdkwork-specs/TEST_SPEC.md", "purpose": "Verification evidence." }
+    {
+      "file": "README.md",
+      "path": "../sdkwork-specs/README.md",
+      "purpose": "SDKWork root standards entrypoint."
+    },
+    {
+      "file": "WEB_FRAMEWORK_SPEC.md",
+      "path": "../sdkwork-specs/WEB_FRAMEWORK_SPEC.md",
+      "purpose": "Mandatory sdkwork-web-framework integration."
+    },
+    {
+      "file": "DATABASE_FRAMEWORK_SPEC.md",
+      "path": "../sdkwork-specs/DATABASE_FRAMEWORK_SPEC.md",
+      "purpose": "Database lifecycle and SPI."
+    },
+    {
+      "file": "DEPLOYMENT_SPEC.md",
+      "path": "../sdkwork-specs/DEPLOYMENT_SPEC.md",
+      "purpose": "Deployment profile parity."
+    },
+    {
+      "file": "GITHUB_WORKFLOW_SPEC.md",
+      "path": "../sdkwork-specs/GITHUB_WORKFLOW_SPEC.md",
+      "purpose": "Packaging workflow."
+    },
+    {
+      "file": "TEST_SPEC.md",
+      "path": "../sdkwork-specs/TEST_SPEC.md",
+      "purpose": "Verification evidence."
+    },
+    {
+      "file": "CERTIFICATE_SPEC.md",
+      "path": "../sdkwork-specs/CERTIFICATE_SPEC.md",
+      "purpose": "Certificate inventory, wildcard coverage key, issuance, renewal, and TLS serving rules."
+    }
   ],
   "contracts": {
     "publicExports": [],
-    "runtimeEntrypoints": ["crates/sdkwork-api-github-standalone-gateway", "apps/sdkwork-github-pc"],
+    "runtimeEntrypoints": [
+      "crates/sdkwork-api-github-standalone-gateway",
+      "apps/sdkwork-github-pc"
+    ],
     "routeManifest": "sdks/_route-manifests/app-api/sdkwork-routes-github-app-api.route-manifest.json",
     "backendRouteManifest": "sdks/_route-manifests/backend-api/sdkwork-routes-github-backend-api.route-manifest.json",
-    "sdkClients": ["@sdkwork/github-app-sdk"],
+    "sdkClients": [
+      "@sdkwork/github-app-sdk"
+    ],
     "sdkDependencies": [
-      { "sdkFamily": "sdkwork-iam-app-sdk", "surface": "app-api", "owner": "sdkwork-appbase" }
+      {
+        "sdkFamily": "sdkwork-iam-app-sdk",
+        "surface": "app-api",
+        "owner": "sdkwork-appbase"
+      }
     ],
     "dependencyApiExports": [],
     "dependencyApiSurfaces": [
-      { "sdkFamily": "sdkwork-iam-app-sdk", "surface": "app-api", "runtimeMode": "embedded-or-split" }
+      {
+        "sdkFamily": "sdkwork-iam-app-sdk",
+        "surface": "app-api",
+        "runtimeMode": "embedded-or-split"
+      }
     ],
     "events": [],
-    "configKeys": ["specs/topology.spec.json", "etc/topology/*.env"]
+    "configKeys": [
+      "specs/topology.spec.json",
+      "etc/topology/*.env"
+    ]
   },
   "integration": {
     "webFramework": "Rust HTTP runtimes integrate sdkwork-web-framework through sdkwork-web-axum and sdkwork-iam-web-adapter.",
@@ -46,7 +99,10 @@
     "discovery": "Not required until RPC services are introduced."
   },
   "verification": {
-    "commands": ["pnpm verify", "node --test scripts/verify-github-standard-architecture.test.mjs"]
+    "commands": [
+      "pnpm verify",
+      "node --test scripts/verify-github-standard-architecture.test.mjs"
+    ]
   },
   "metadata": {
     "managedBy": "sdkwork-github-standard-alignment",
