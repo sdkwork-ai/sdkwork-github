@@ -6,7 +6,6 @@
   "main": "./src/index.tsx",
   "dependencies": {
     "@sdkwork/github-pc-core": "workspace:*",
-    "react": "^19.1.0",
     "react-router-dom": "^7.5.0"
   },
   "devDependencies": {
@@ -19,5 +18,8 @@
       "import": "./src/index.tsx",
       "default": "./src/index.tsx"
     }
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
   }
 }

@@ -42,11 +42,13 @@
     "@sdkwork/github-pc-commons": "workspace:*",
     "@sdkwork/iam-contracts": "workspace:*",
     "@sdkwork/iam-credential-entry": "workspace:*",
-    "@sdkwork/sdk-common": "workspace:*",
-    "react": "catalog:"
+    "@sdkwork/sdk-common": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
   }
 }
