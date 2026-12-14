@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.oem.surface-config-set",
+  "oem": {
+    "key": "aidaxuesheng",
+    "domain": "aidaxuesheng.com",
+    "bindingSha256": "3d8ce37b6314b189e06d3a616765a460c8f10d2c9aec16d482a7ca79507caf93",
+    "bindingPath": "etc/oem/aidaxuesheng/oem.json"
+  },
+  "files": [
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.cloud.demo.env",
+      "format": "vite",
+      "profileId": "cloud.demo",
+      "runtimeTarget": "browser",
+      "sha256": "d4c8fae2564b3821705d1ac343d8891279e391a740f799e582351d0023ac440e",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.cloud.development.env",
+      "format": "vite",
+      "profileId": "cloud.development",
+      "runtimeTarget": "browser",
+      "sha256": "189e275cd4cc5d290f1bf691787ad459d7d47cdbabb390ea95d3429a015f42cb",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.cloud.production.env",
+      "format": "vite",
+      "profileId": "cloud.production",
+      "runtimeTarget": "browser",
+      "sha256": "067228854ae899ec23ee5efe2a097efe1da6db0a9e3029cf7a4b3e3690635111",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.cloud.staging.env",
+      "format": "vite",
+      "profileId": "cloud.staging",
+      "runtimeTarget": "browser",
+      "sha256": "ff4ab22d5828463755398a170bbc248032b73232f7ea08f72c3284268a162f1e",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.cloud.test.env",
+      "format": "vite",
+      "profileId": "cloud.test",
+      "runtimeTarget": "browser",
+      "sha256": "73a0e81ce8a7ea90bfbd4b160719e04b9db7895bbcc4a8fb5523b09a7993ed06",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.standalone.demo.env",
+      "format": "vite",
+      "profileId": "standalone.demo",
+      "runtimeTarget": "browser",
+      "sha256": "0d9f4ae02cf880af958cbd703d9b9bd5d7e2d892a025f0fcf7cf6dbcacf74c81",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.standalone.development.env",
+      "format": "vite",
+      "profileId": "standalone.development",
+      "runtimeTarget": "browser",
+      "sha256": "4e06a814b91e0b16dde93f70534844f3e5f23ca72351ac451f2060d1735e8652",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.standalone.production.env",
+      "format": "vite",
+      "profileId": "standalone.production",
+      "runtimeTarget": "browser",
+      "sha256": "18c3afb87b0bf87f17efa808493d7fceae585a4190e7f6e01aabc05139c27641",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.standalone.staging.env",
+      "format": "vite",
+      "profileId": "standalone.staging",
+      "runtimeTarget": "browser",
+      "sha256": "3e01497332550adae97eeb0180e644a05929d2760fa719f6db4999b447695697",
+      "surfaceId": "sdkwork-github-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-github-pc.standalone.test.env",
+      "format": "vite",
+      "profileId": "standalone.test",
+      "runtimeTarget": "browser",
+      "sha256": "3a94fffa22808ef82b131a0ed297fe519f3530376f01ec69d7e700fafab4758a",
+      "surfaceId": "sdkwork-github-pc"
+    }
+  ]
+}
