@@ -8,167 +8,328 @@
       {
         "code": "github.catalog.bootstrap",
         "description": "Permission github.catalog.bootstrap",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_catalog"
       },
       {
         "code": "github.catalog.sync",
         "description": "Permission github.catalog.sync",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_catalog"
       },
       {
         "code": "github.integration.link",
         "description": "Permission github.integration.link",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integration"
       },
       {
         "code": "github.integration.oauth.begin",
         "description": "Permission github.integration.oauth.begin",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integration_oauth"
       },
       {
         "code": "github.integration.oauth.callback",
         "description": "Permission github.integration.oauth.callback",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integration_oauth"
       },
       {
         "code": "github.integration.read",
         "description": "Permission github.integration.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integration"
       },
       {
         "code": "github.integration.unlink",
         "description": "Permission github.integration.unlink",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integration"
       },
       {
         "code": "github.integrations.read",
         "description": "Permission github.integrations.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integrations"
       },
       {
         "code": "github.integrations.sync",
         "description": "Permission github.integrations.sync",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_integrations"
       },
       {
         "code": "github.issues.read",
         "description": "Permission github.issues.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_issues"
       },
       {
         "code": "github.issues.sync",
         "description": "Permission github.issues.sync",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_issues"
       },
       {
         "code": "github.plans.read",
         "description": "Permission github.plans.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_plans"
       },
       {
         "code": "github.repositories.read",
         "description": "Permission github.repositories.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_repositories"
       },
       {
         "code": "github.repositories.sync",
         "description": "Permission github.repositories.sync",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_repositories"
       },
       {
         "code": "github.tracker.issues.comments.create",
         "description": "Permission github.tracker.issues.comments.create",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues_comments"
       },
       {
         "code": "github.tracker.issues.comments.list",
         "description": "Permission github.tracker.issues.comments.list",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues_comments"
       },
       {
         "code": "github.tracker.issues.create",
         "description": "Permission github.tracker.issues.create",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues"
       },
       {
         "code": "github.tracker.issues.detail",
         "description": "Permission github.tracker.issues.detail",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues"
       },
       {
         "code": "github.tracker.issues.list",
         "description": "Permission github.tracker.issues.list",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues"
       },
       {
         "code": "github.tracker.issues.update",
         "description": "Permission github.tracker.issues.update",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues"
       },
       {
         "code": "github.tracker.issues.votes.status",
         "description": "Permission github.tracker.issues.votes.status",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues_votes"
       },
       {
         "code": "github.tracker.issues.votes.toggle",
         "description": "Permission github.tracker.issues.votes.toggle",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_issues_votes"
       },
       {
         "code": "github.tracker.labels.create",
         "description": "Permission github.tracker.labels.create",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_labels"
       },
       {
         "code": "github.tracker.labels.list",
         "description": "Permission github.tracker.labels.list",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_labels"
       },
       {
         "code": "github.tracker.milestones.create",
         "description": "Permission github.tracker.milestones.create",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_milestones"
       },
       {
         "code": "github.tracker.milestones.issues",
         "description": "Permission github.tracker.milestones.issues",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_milestones"
       },
       {
         "code": "github.tracker.milestones.list",
         "description": "Permission github.tracker.milestones.list",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_milestones"
       },
       {
         "code": "github.tracker.roadmaps.create",
         "description": "Permission github.tracker.roadmaps.create",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps"
       },
       {
         "code": "github.tracker.roadmaps.detail",
         "description": "Permission github.tracker.roadmaps.detail",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps"
       },
       {
         "code": "github.tracker.roadmaps.items.add",
         "description": "Permission github.tracker.roadmaps.items.add",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps_items"
       },
       {
         "code": "github.tracker.roadmaps.items.remove",
         "description": "Permission github.tracker.roadmaps.items.remove",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps_items"
       },
       {
         "code": "github.tracker.roadmaps.list",
         "description": "Permission github.tracker.roadmaps.list",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps"
       },
       {
         "code": "github.tracker.roadmaps.update",
         "description": "Permission github.tracker.roadmaps.update",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "github.github_tracker_roadmaps"
+      }
+    ],
+    "groups": [
+      {
+        "code": "github.github_catalog",
+        "name": "Catalog",
+        "description": "Permission bundle owned by github for catalog",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_integration",
+        "name": "Integration",
+        "description": "Permission bundle owned by github for integration",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_integration_oauth",
+        "name": "Integration Oauth",
+        "description": "Permission bundle owned by github for integration.oauth",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_integrations",
+        "name": "Integrations",
+        "description": "Permission bundle owned by github for integrations",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_issues",
+        "name": "Issues",
+        "description": "Permission bundle owned by github for issues",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_plans",
+        "name": "Plans",
+        "description": "Permission bundle owned by github for plans",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_repositories",
+        "name": "Repositories",
+        "description": "Permission bundle owned by github for repositories",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_issues",
+        "name": "Tracker Issues",
+        "description": "Permission bundle owned by github for tracker.issues",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_issues_comments",
+        "name": "Tracker Issues Comments",
+        "description": "Permission bundle owned by github for tracker.issues.comments",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_issues_votes",
+        "name": "Tracker Issues Votes",
+        "description": "Permission bundle owned by github for tracker.issues.votes",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_labels",
+        "name": "Tracker Labels",
+        "description": "Permission bundle owned by github for tracker.labels",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_milestones",
+        "name": "Tracker Milestones",
+        "description": "Permission bundle owned by github for tracker.milestones",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_roadmaps",
+        "name": "Tracker Roadmaps",
+        "description": "Permission bundle owned by github for tracker.roadmaps",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "github.github_tracker_roadmaps_items",
+        "name": "Tracker Roadmaps Items",
+        "description": "Permission bundle owned by github for tracker.roadmaps.items",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
       }
     ]
   }
