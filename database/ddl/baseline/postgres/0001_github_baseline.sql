@@ -339,3 +339,10 @@ ALTER TABLE github_tracker_roadmap ALTER COLUMN organization_id SET DEFAULT '0';
 ALTER TABLE github_tracker_roadmap ALTER COLUMN organization_id SET NOT NULL;
 
 COMMIT;
+
+-- Reference/FK and tenant-scope supporting indexes (DATABASE_SPEC.md section 10.1,
+-- DB180; baseline parity with 0002_github_reference_indexes).
+CREATE INDEX IF NOT EXISTS idx_github_repository_tenant_scope
+    ON github_repository (tenant_id, id);
+CREATE INDEX IF NOT EXISTS idx_github_oauth_pending_tenant_scope
+    ON github_oauth_pending (tenant_id);
