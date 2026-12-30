@@ -1,8 +1,10 @@
-contract_version: 1.0.0
-schemaVersion: 1
-kind: sdkwork.database.contract
+schema_version: 1
+kind: sdkwork.database.schema
 database_role: authoritative-server
-moduleId: github
+module_id: github
+contract_version: 1.0.0
+owner_team: github-platform
+compliance_level: L2
 engines:
   - postgres
 table_prefix: github_
@@ -169,3 +171,27 @@ tables:
       - name: expires_at
         type: timestamp
         nullable: false
+  - name: github_tracker_label
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_milestone
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_issue
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_issue_label
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_comment
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_vote
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_roadmap
+    lifecycle_status: active
+    owner: github-platform
+  - name: github_tracker_roadmap_item
+    lifecycle_status: active
+    owner: github-platform

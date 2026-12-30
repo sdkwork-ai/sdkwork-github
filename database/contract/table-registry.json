@@ -37,6 +37,54 @@
       "owner": "github-platform",
       "compliance_level": "L2",
       "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_label",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_milestone",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_issue",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_issue_label",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_comment",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_vote",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_roadmap",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "github_tracker_roadmap_item",
+      "owner": "github-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
     }
   ]
 }
