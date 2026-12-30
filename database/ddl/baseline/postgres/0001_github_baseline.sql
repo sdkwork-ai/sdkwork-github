@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS github_plan_item (
     updated_at TEXT NOT NULL
 );
 
--- folded migration: migrations/postgres/0002_github_provider_account.sql
+-- baseline legacy block: migrations/postgres/0002_github_provider_account.sql
 -- github provider account linking for tenant-scoped integration credentials
 
 CREATE TABLE IF NOT EXISTS github_provider_account (
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS github_provider_account (
 CREATE INDEX IF NOT EXISTS idx_github_provider_account_scope
     ON github_provider_account (tenant_id, organization_id, provider, status);
 
--- folded migration: migrations/postgres/0003_github_oauth_pending.sql
+-- baseline legacy block: migrations/postgres/0003_github_oauth_pending.sql
 -- ephemeral OAuth state for GitHub integration linking
 
 CREATE TABLE IF NOT EXISTS github_oauth_pending (
@@ -104,7 +104,7 @@ CREATE TABLE IF NOT EXISTS github_oauth_pending (
 CREATE INDEX IF NOT EXISTS idx_github_oauth_pending_expires
     ON github_oauth_pending (expires_at);
 
--- folded migration: migrations/postgres/0004_github_referential_integrity.sql
+-- baseline legacy block: migrations/postgres/0004_github_referential_integrity.sql
 -- Referential integrity constraints for the GitHub integration schema.
 
 CREATE INDEX IF NOT EXISTS idx_github_issue_repository
