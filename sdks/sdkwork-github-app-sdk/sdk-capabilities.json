@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:6ea8b9213cf12d352f37f8c815037f03f11b1d0e17ea9f2c5d6bfe66bee52b99",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-github-app-sdk",
+  "sdkName": "sdkwork-github-app-sdk",
+  "title": "Github App Sdk",
+  "sdkOwner": "sdkwork-github",
+  "apiAuthority": "sdkwork-github-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "anonymous",
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/github-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/github-app-sdk",
+      "transportPackageName": "sdkwork-github-app-sdk-generated-typescript",
+      "workspace": "sdkwork-github-app-sdk-typescript",
+      "generatedOutput": "sdkwork-github-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-github-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/github-app-sdk",
+      "status": "materialized",
+      "version": null
+    }
+  ],
+  "resources": [
+    {
+      "name": "github.catalog",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "catalog.bootstrap",
+          "callPath": "github.catalog.bootstrap",
+          "action": "bootstrap",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/catalog/bootstrap",
+          "auth": "dual-token",
+          "summary": "Bootstrap notable public GitHub repositories, issues, and plans."
+        }
+      ]
+    },
+    {
+      "name": "github.integration",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "integration.list",
+          "callPath": "github.integration.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/integration",
+          "auth": "dual-token",
+          "summary": "Get GitHub integration link status."
+        },
+        {
+          "operationId": "integration.create",
+          "callPath": "github.integration.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/integration",
+          "auth": "dual-token",
+          "summary": "Link GitHub integration credentials for the current tenant scope."
+        },
+        {
+          "operationId": "integration.delete",
+          "callPath": "github.integration.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/github/integration",
+          "auth": "dual-token",
+          "summary": "Revoke linked GitHub integration credentials."
+        }
+      ]
+    },
+    {
+      "name": "github.integration.oauth",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "integration.oauth.begin",
+          "callPath": "github.integration.oauth.begin",
+          "action": "begin",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/integration/oauth/begin",
+          "auth": "dual-token",
+          "summary": "Begin GitHub OAuth linking for the current tenant scope."
+        },
+        {
+          "operationId": "integration.oauth.callback",
+          "callPath": "github.integration.oauth.callback",
+          "action": "callback",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/integration/oauth/callback",
+          "auth": "anonymous",
+          "summary": "Complete GitHub OAuth linking callback."
+        }
+      ]
+    },
+    {
+      "name": "github.issues",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "issues.list",
+          "callPath": "github.issues.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/issues",
+          "auth": "dual-token",
+          "summary": "List GitHub issues."
+        },
+        {
+          "operationId": "issues.sync",
+          "callPath": "github.issues.sync",
+          "action": "sync",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/issues/sync",
+          "auth": "dual-token",
+          "summary": "Sync issues from GitHub."
+        }
+      ]
+    },
+    {
+      "name": "github.plans",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "plans.list",
+          "callPath": "github.plans.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/plans",
+          "auth": "dual-token",
+          "summary": "List feature plans and checklists."
+        }
+      ]
+    },
+    {
+      "name": "github.repositories",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "repositories.list",
+          "callPath": "github.repositories.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/repositories",
+          "auth": "dual-token",
+          "summary": "List tracked GitHub repositories."
+        },
+        {
+          "operationId": "repositories.sync",
+          "callPath": "github.repositories.sync",
+          "action": "sync",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/repositories/sync",
+          "auth": "dual-token",
+          "summary": "Sync repositories from GitHub."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.issues",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.issues.list",
+          "callPath": "github.tracker.issues.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/issues",
+          "auth": "dual-token",
+          "summary": "List tracker issues."
+        },
+        {
+          "operationId": "tracker.issues.create",
+          "callPath": "github.tracker.issues.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/issues",
+          "auth": "dual-token",
+          "summary": "Create a tracker issue."
+        },
+        {
+          "operationId": "tracker.issues.retrieve",
+          "callPath": "github.tracker.issues.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}",
+          "auth": "dual-token",
+          "summary": "Get tracker issue detail."
+        },
+        {
+          "operationId": "tracker.issues.update",
+          "callPath": "github.tracker.issues.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}",
+          "auth": "dual-token",
+          "summary": "Update a tracker issue."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.issues.comments",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.issues.comments.list",
+          "callPath": "github.tracker.issues.comments.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}/comments",
+          "auth": "dual-token",
+          "summary": "List comments for a tracker issue."
+        },
+        {
+          "operationId": "tracker.issues.comments.create",
+          "callPath": "github.tracker.issues.comments.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}/comments",
+          "auth": "dual-token",
+          "summary": "Create a comment on a tracker issue."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.issues.votes",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.issues.votes.create",
+          "callPath": "github.tracker.issues.votes.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}/votes",
+          "auth": "dual-token",
+          "summary": "Toggle vote on a tracker issue."
+        },
+        {
+          "operationId": "tracker.issues.votes.retrieve",
+          "callPath": "github.tracker.issues.votes.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/issues/{issue_id}/votes/status",
+          "auth": "dual-token",
+          "summary": "Check if current user has voted."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.labels",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.labels.list",
+          "callPath": "github.tracker.labels.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/labels",
+          "auth": "dual-token",
+          "summary": "List tracker labels."
+        },
+        {
+          "operationId": "tracker.labels.create",
+          "callPath": "github.tracker.labels.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/labels",
+          "auth": "dual-token",
+          "summary": "Create a tracker label."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.milestones",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.milestones.list",
+          "callPath": "github.tracker.milestones.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/milestones",
+          "auth": "dual-token",
+          "summary": "List tracker milestones with progress."
+        },
+        {
+          "operationId": "tracker.milestones.create",
+          "callPath": "github.tracker.milestones.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/milestones",
+          "auth": "dual-token",
+          "summary": "Create a tracker milestone."
+        },
+        {
+          "operationId": "tracker.milestones.list",
+          "callPath": "github.tracker.milestones.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/milestones/{milestone_id}/issues",
+          "auth": "dual-token",
+          "summary": "List issues in a milestone."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.roadmaps",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.roadmaps.list",
+          "callPath": "github.tracker.roadmaps.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/roadmaps",
+          "auth": "dual-token",
+          "summary": "List tracker roadmaps."
+        },
+        {
+          "operationId": "tracker.roadmaps.create",
+          "callPath": "github.tracker.roadmaps.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/roadmaps",
+          "auth": "dual-token",
+          "summary": "Create a tracker roadmap."
+        },
+        {
+          "operationId": "tracker.roadmaps.retrieve",
+          "callPath": "github.tracker.roadmaps.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/github/tracker/roadmaps/{roadmap_id}",
+          "auth": "dual-token",
+          "summary": "Get tracker roadmap detail with items."
+        },
+        {
+          "operationId": "tracker.roadmaps.update",
+          "callPath": "github.tracker.roadmaps.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/github/tracker/roadmaps/{roadmap_id}",
+          "auth": "dual-token",
+          "summary": "Update a tracker roadmap."
+        }
+      ]
+    },
+    {
+      "name": "github.tracker.roadmaps.items",
+      "tag": "github",
+      "operations": [
+        {
+          "operationId": "tracker.roadmaps.items.create",
+          "callPath": "github.tracker.roadmaps.items.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/github/tracker/roadmaps/{roadmap_id}/items",
+          "auth": "dual-token",
+          "summary": "Add an issue to a roadmap."
+        },
+        {
+          "operationId": "tracker.roadmaps.items.delete",
+          "callPath": "github.tracker.roadmaps.items.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/github/tracker/roadmaps/{roadmap_id}/items/{item_id}",
+          "auth": "dual-token",
+          "summary": "Remove an item from a roadmap."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-app-sdk",
+      "role": "appbase-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-app-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/github-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-github-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": "node sdks/sdkwork-github-app-sdk/bin/generate-sdk.mjs",
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": []
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
