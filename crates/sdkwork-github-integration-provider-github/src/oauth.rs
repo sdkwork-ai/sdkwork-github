@@ -1,20 +1,15 @@
-use std::time::Duration;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
 
-use reqwest::header::{ACCEPT, USER_AGENT};
-use serde::Deserialize;
+use sdkwork_open_core::transport::ReqwestTransport;
+use sdkwork_open_core::HttpTransport;
+use sdkwork_open_github::{
+    GitHubOAuthClient as OpenGitHubOAuthClient, GitHubOAuthConfig as OpenGitHubOAuthConfig,
+};
+pub use sdkwork_open_github::{OAuthExchangeResult, DEFAULT_SCOPES};
 
-use crate::client::DEFAULT_USER_AGENT;
-use crate::error::ProviderError;
-
-const GITHUB_AUTHORIZE_URL: &str = "https://github.com/login/oauth/authorize";
-const GITHUB_TOKEN_URL: &str = "https://github.com/login/oauth/access_token";
-pub const DEFAULT_SCOPES: &str = "read:user,repo";
-
-#[derive(Clone, Debug)]
-pub struct OAuthExchangeResult {
-    pub access_token: String,
-    pub scope: Option<String>,
-}
+use crate::error::{map_open_libs_error, ProviderError};
+use crate::metrics;
 
 #[derive(Clone, Debug)]
 pub struct GitHubOAuthConfig {
@@ -26,15 +21,27 @@ pub struct GitHubOAuthConfig {
 
 impl GitHubOAuthConfig {
     pub fn from_env() -> Result<Self, ProviderError> {
-        let client_id = std::env::var("SDKWORK_GITHUB_OAUTH_CLIENT_ID")
-            .map_err(|_| ProviderError::Configuration("SDKWORK_GITHUB_OAUTH_CLIENT_ID is not configured".to_string()))?;
-        let client_secret = std::env::var("SDKWORK_GITHUB_OAUTH_CLIENT_SECRET")
-            .map_err(|_| ProviderError::Configuration("SDKWORK_GITHUB_OAUTH_CLIENT_SECRET is not configured".to_string()))?;
-        let redirect_uri = std::env::var("SDKWORK_GITHUB_OAUTH_REDIRECT_URI")
-            .map_err(|_| ProviderError::Configuration("SDKWORK_GITHUB_OAUTH_REDIRECT_URI is not configured".to_string()))?;
+        let client_id = std::env::var("SDKWORK_GITHUB_OAUTH_CLIENT_ID").map_err(|_| {
+            ProviderError::Configuration(
+                "SDKWORK_GITHUB_OAUTH_CLIENT_ID is not configured".to_string(),
+            )
+        })?;
+        let client_secret = std::env::var("SDKWORK_GITHUB_OAUTH_CLIENT_SECRET").map_err(|_| {
+            ProviderError::Configuration(
+                "SDKWORK_GITHUB_OAUTH_CLIENT_SECRET is not configured".to_string(),
+            )
+        })?;
+        let redirect_uri = std::env::var("SDKWORK_GITHUB_OAUTH_REDIRECT_URI").map_err(|_| {
+            ProviderError::Configuration(
+                "SDKWORK_GITHUB_OAUTH_REDIRECT_URI is not configured".to_string(),
+            )
+        })?;
         let scopes = std::env::var("SDKWORK_GITHUB_OAUTH_SCOPES")
             .unwrap_or_else(|_| DEFAULT_SCOPES.to_string());
-        if client_id.trim().is_empty() || client_secret.trim().is_empty() || redirect_uri.trim().is_empty() {
+        if client_id.trim().is_empty()
+            || client_secret.trim().is_empty()
+            || redirect_uri.trim().is_empty()
+        {
             return Err(ProviderError::Configuration(
                 "GitHub OAuth configuration is incomplete".to_string(),
             ));
@@ -48,99 +55,57 @@ impl GitHubOAuthConfig {
     }
 
     pub fn build_authorization_url(&self, state: &str) -> String {
-        format!(
-            "{GITHUB_AUTHORIZE_URL}?client_id={}&redirect_uri={}&scope={}&state={}",
-            urlencoding::encode(&self.client_id),
-            urlencoding::encode(&self.redirect_uri),
-            urlencoding::encode(&self.scopes),
-            urlencoding::encode(state),
+        self.to_open_libs_config().build_authorization_url(state)
+    }
+
+    fn to_open_libs_config(&self) -> OpenGitHubOAuthConfig {
+        OpenGitHubOAuthConfig::new(
+            self.client_id.clone(),
+            self.client_secret.clone(),
+            self.redirect_uri.clone(),
+            self.scopes.clone(),
         )
     }
 }
 
 #[derive(Clone)]
 pub struct GitHubOAuthClient {
-    config: GitHubOAuthConfig,
-    client: reqwest::Client,
+    inner: OpenGitHubOAuthClient,
 }
 
 impl GitHubOAuthClient {
     pub fn from_env() -> Result<Self, ProviderError> {
-        Ok(Self {
-            config: GitHubOAuthConfig::from_env()?,
-            client: reqwest::Client::builder()
-                .timeout(Duration::from_secs(30))
-                .build()
+        let config = GitHubOAuthConfig::from_env()?;
+        let transport: Arc<dyn HttpTransport> = Arc::new(
+            ReqwestTransport::new(Duration::from_secs(30))
                 .map_err(|error| ProviderError::Request(error.to_string()))?,
+        );
+        Ok(Self {
+            inner: OpenGitHubOAuthClient::new(config.to_open_libs_config(), transport),
         })
     }
 
     pub fn build_authorization_url(&self, state: &str) -> String {
-        self.config.build_authorization_url(state)
+        self.inner.build_authorization_url(state)
     }
 
     pub fn configured_scopes(&self) -> &str {
-        self.config.scopes.as_str()
+        self.inner.configured_scopes()
     }
 
     pub async fn exchange_code(&self, code: &str) -> Result<OAuthExchangeResult, ProviderError> {
-        let started = std::time::Instant::now();
-        let response = self
-            .client
-            .post(GITHUB_TOKEN_URL)
-            .header(USER_AGENT, DEFAULT_USER_AGENT)
-            .header(ACCEPT, "application/json")
-            .json(&serde_json::json!({
-                "client_id": self.config.client_id,
-                "client_secret": self.config.client_secret,
-                "code": code,
-                "redirect_uri": self.config.redirect_uri,
-            }))
-            .send()
-            .await
-            .map_err(|error| ProviderError::Request(error.to_string()))?;
-
-        let status = response.status();
-        if !status.is_success() {
-            let body = response
-                .text()
-                .await
-                .unwrap_or_else(|_| "<unreadable body>".to_string());
-            crate::metrics::record_failure();
-            return Err(ProviderError::Request(format!(
-                "GitHub OAuth token exchange returned {status}: {body}"
-            )));
+        let started = Instant::now();
+        match self.inner.exchange_code(code).await {
+            Ok(result) => {
+                metrics::record_success(started.elapsed());
+                Ok(result)
+            }
+            Err(error) => {
+                metrics::record_failure();
+                Err(map_open_libs_error(error, false))
+            }
         }
-
-        let payload: OAuthTokenResponse = response
-            .json()
-            .await
-            .map_err(|error| ProviderError::Response(error.to_string()))?;
-
-        if let Some(error) = payload.error {
-            crate::metrics::record_failure();
-            return Err(ProviderError::Request(format!(
-                "GitHub OAuth token exchange failed: {error}"
-            )));
-        }
-
-        let access_token = payload.access_token.ok_or_else(|| {
-            ProviderError::Response("GitHub OAuth token exchange returned no access_token".to_string())
-        })?;
-
-        crate::metrics::record_success(started.elapsed());
-        Ok(OAuthExchangeResult {
-            access_token,
-            scope: payload.scope,
-        })
     }
-}
-
-#[derive(Debug, Deserialize)]
-struct OAuthTokenResponse {
-    access_token: Option<String>,
-    scope: Option<String>,
-    error: Option<String>,
 }
 
 #[cfg(test)]

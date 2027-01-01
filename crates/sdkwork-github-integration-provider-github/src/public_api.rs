@@ -1,32 +1,38 @@
-use std::time::Duration;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
 
-use reqwest::header::{ACCEPT, USER_AGENT};
-use reqwest::StatusCode;
+use sdkwork_open_core::transport::ReqwestTransport;
+use sdkwork_open_core::HttpTransport;
+use sdkwork_open_github::{
+    GitHubApiRepository, GitHubPublicApiClient as OpenGitHubPublicApiClient,
+};
 
-use crate::client::DEFAULT_USER_AGENT;
-use crate::error::ProviderError;
-use crate::types::GitHubApiRepository;
-
-const DEFAULT_API_BASE: &str = "https://api.github.com";
+use crate::error::{map_open_libs_error, ProviderError};
+use crate::metrics;
 
 #[derive(Clone)]
 pub struct GitHubPublicApiClient {
-    client: reqwest::Client,
-    api_base: String,
+    inner: OpenGitHubPublicApiClient,
 }
 
 impl GitHubPublicApiClient {
     pub fn new() -> Self {
-        Self::with_api_base(DEFAULT_API_BASE)
+        let transport: Arc<dyn HttpTransport> = Arc::new(
+            ReqwestTransport::new(Duration::from_secs(30))
+                .expect("build GitHub public HTTP client"),
+        );
+        Self {
+            inner: OpenGitHubPublicApiClient::new(transport),
+        }
     }
 
     pub fn with_api_base(api_base: impl Into<String>) -> Self {
-        Self {
-            client: reqwest::Client::builder()
-                .timeout(Duration::from_secs(30))
-                .build()
+        let transport: Arc<dyn HttpTransport> = Arc::new(
+            ReqwestTransport::new(Duration::from_secs(30))
                 .expect("build GitHub public HTTP client"),
-            api_base: api_base.into().trim_end_matches('/').to_string(),
+        );
+        Self {
+            inner: OpenGitHubPublicApiClient::with_api_base(api_base, transport),
         }
     }
 
@@ -35,51 +41,17 @@ impl GitHubPublicApiClient {
         owner: &str,
         repo: &str,
     ) -> Result<GitHubApiRepository, ProviderError> {
-        let url = format!("{}/repos/{owner}/{repo}", self.api_base);
-        let started = std::time::Instant::now();
-        let response = self
-            .client
-            .get(&url)
-            .header(USER_AGENT, DEFAULT_USER_AGENT)
-            .header(ACCEPT, "application/vnd.github+json")
-            .send()
-            .await
-            .map_err(|error| ProviderError::Request(error.to_string()))?;
-
-        let status = response.status();
-        if status == StatusCode::NOT_FOUND {
-            crate::metrics::record_failure();
-            return Err(ProviderError::Request(format!(
-                "GitHub repository {owner}/{repo} was not found"
-            )));
+        let started = Instant::now();
+        match self.inner.fetch_repository(owner, repo).await {
+            Ok(repository) => {
+                metrics::record_success(started.elapsed());
+                Ok(repository)
+            }
+            Err(error) => {
+                metrics::record_failure();
+                Err(map_open_libs_error(error, false))
+            }
         }
-        if status == StatusCode::FORBIDDEN || status == StatusCode::TOO_MANY_REQUESTS {
-            crate::metrics::record_failure();
-            let body = response
-                .text()
-                .await
-                .unwrap_or_else(|_| "<unreadable body>".to_string());
-            return Err(ProviderError::Request(format!(
-                "GitHub API rate limit or access denied ({status}): {body}"
-            )));
-        }
-        if !status.is_success() {
-            crate::metrics::record_failure();
-            let body = response
-                .text()
-                .await
-                .unwrap_or_else(|_| "<unreadable body>".to_string());
-            return Err(ProviderError::Request(format!(
-                "GitHub API returned {status}: {body}"
-            )));
-        }
-
-        let repository = response
-            .json::<GitHubApiRepository>()
-            .await
-            .map_err(|error| ProviderError::Response(error.to_string()))?;
-        crate::metrics::record_success(started.elapsed());
-        Ok(repository)
     }
 }
 

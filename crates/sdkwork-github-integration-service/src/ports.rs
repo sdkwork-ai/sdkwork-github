@@ -121,6 +121,7 @@ pub trait GitHubSyncStore: GitHubStore {
 #[async_trait]
 pub trait TrackerStore: GitHubStore {
     // ── Issues ──────────────────────────────────────────
+    #[allow(clippy::too_many_arguments)]
     async fn list_tracker_issues(
         &self,
         tenant_id: &str,
@@ -255,6 +256,7 @@ pub trait TrackerStore: GitHubStore {
         roadmap_id: &str,
     ) -> Result<TrackerRoadmap, ServiceError>;
 
+    #[allow(clippy::too_many_arguments)]
     async fn update_tracker_roadmap(
         &self,
         tenant_id: &str,

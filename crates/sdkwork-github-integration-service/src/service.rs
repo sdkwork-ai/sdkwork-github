@@ -819,6 +819,7 @@ impl<S: GitHubStore + TrackerStore> GitHubIntegrationService<S> {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub async fn update_tracker_roadmap(
         &self,
         tenant_id: &str,
@@ -872,9 +873,7 @@ async fn enrich_link_command(
 }
 
 fn build_provider(token: String) -> sdkwork_github_integration_provider_github::GitHubRestProvider {
-    let api_base = std::env::var("SDKWORK_GITHUB_INTEGRATION_API_BASE")
-        .unwrap_or_else(|_| "https://api.github.com".to_string());
-    sdkwork_github_integration_provider_github::GitHubRestProvider::new(token, api_base)
+    sdkwork_github_integration_provider_github::GitHubRestProvider::from_token(token)
 }
 
 fn validate_scope(tenant_id: &str, organization_id: &str) -> Result<(), ServiceError> {

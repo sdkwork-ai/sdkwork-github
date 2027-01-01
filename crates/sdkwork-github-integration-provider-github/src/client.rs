@@ -1,20 +1,19 @@
-use std::time::Duration;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
 
-use reqwest::header::{ACCEPT, AUTHORIZATION, USER_AGENT};
-use reqwest::StatusCode;
+use sdkwork_open_core::transport::ReqwestTransport;
+use sdkwork_open_core::HttpTransport;
+use sdkwork_open_github::{GitHubApiIssue, GitHubApiRepository, GitHubApiUser, GitHubRestClient};
 
-use crate::error::ProviderError;
-use crate::types::{GitHubApiIssue, GitHubApiRepository, GitHubApiUser};
+use crate::error::{map_open_libs_error, ProviderError};
+use crate::metrics;
 
-const DEFAULT_API_BASE: &str = "https://api.github.com";
-pub(crate) const DEFAULT_USER_AGENT: &str = "sdkwork-github-integration/0.1.0";
-const MAX_PAGES: u32 = 50;
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
+/// Authenticated GitHub REST provider adapter.
 #[derive(Clone)]
 pub struct GitHubRestProvider {
-    client: reqwest::Client,
-    token: String,
-    api_base: String,
+    inner: GitHubRestClient,
 }
 
 impl GitHubRestProvider {
@@ -25,21 +24,21 @@ impl GitHubRestProvider {
         let token = std::env::var("SDKWORK_GITHUB_INTEGRATION_PAT")
             .ok()
             .filter(|value| !value.trim().is_empty())?;
+        Some(Self::from_token(token))
+    }
+
+    /// Builds a provider from a stored token, honoring an optional configured API base.
+    pub fn from_token(token: impl Into<String>) -> Self {
         let api_base = std::env::var("SDKWORK_GITHUB_INTEGRATION_API_BASE")
-            .unwrap_or_else(|_| DEFAULT_API_BASE.to_string());
-        Some(Self::new(token, api_base))
+            .unwrap_or_else(|_| sdkwork_open_github::API_BASE.to_string());
+        Self::new(token, api_base)
     }
 
     pub fn new(token: impl Into<String>, api_base: impl Into<String>) -> Self {
-        let client = reqwest::Client::builder()
-            .timeout(Duration::from_secs(30))
-            .build()
-            .expect("build GitHub HTTP client");
-        let api_base = api_base.into();
+        let transport: Arc<dyn HttpTransport> =
+            Arc::new(ReqwestTransport::new(REQUEST_TIMEOUT).expect("build GitHub HTTP client"));
         Self {
-            client,
-            token: token.into(),
-            api_base: api_base.trim_end_matches('/').to_string(),
+            inner: GitHubRestClient::with_api_base(token, api_base, transport),
         }
     }
 
@@ -48,13 +47,11 @@ impl GitHubRestProvider {
     }
 
     pub async fn fetch_current_user(&self) -> Result<GitHubApiUser, ProviderError> {
-        let url = format!("{}/user", self.api_base);
-        self.get_json(&url).await
+        run_call(self.inner.fetch_current_user()).await
     }
 
     pub async fn fetch_repositories(&self) -> Result<Vec<GitHubApiRepository>, ProviderError> {
-        let initial = format!("{}/user/repos?per_page=100&sort=updated", self.api_base);
-        self.fetch_paginated(&initial).await
+        run_call(self.inner.fetch_repositories()).await
     }
 
     pub async fn fetch_issues(
@@ -62,123 +59,23 @@ impl GitHubRestProvider {
         owner: &str,
         repo: &str,
     ) -> Result<Vec<GitHubApiIssue>, ProviderError> {
-        let initial = format!(
-            "{}/repos/{owner}/{repo}/issues?per_page=100&state=all",
-            self.api_base
-        );
-        let issues: Vec<GitHubApiIssue> = self.fetch_paginated(&initial).await?;
-        Ok(issues
-            .into_iter()
-            .filter(|issue| issue.number > 0 && !issue.is_pull_request())
-            .collect())
+        run_call(self.inner.fetch_issues(owner, repo)).await
     }
+}
 
-    async fn fetch_paginated<T>(&self, initial_url: &str) -> Result<Vec<T>, ProviderError>
-    where
-        T: serde::de::DeserializeOwned,
-    {
-        let mut items = Vec::new();
-        let mut next_url = Some(initial_url.to_string());
-        let mut pages = 0_u32;
-
-        while let Some(url) = next_url.take() {
-            pages += 1;
-            if pages > MAX_PAGES {
-                return Err(ProviderError::Request(format!(
-                    "GitHub pagination exceeded {MAX_PAGES} pages for {initial_url}"
-                )));
-            }
-
-            let response = self
-                .client
-                .get(&url)
-                .header(USER_AGENT, DEFAULT_USER_AGENT)
-                .header(ACCEPT, "application/vnd.github+json")
-                .header(AUTHORIZATION, format!("Bearer {}", self.token))
-                .send()
-                .await
-                .map_err(|error| ProviderError::Request(error.to_string()))?;
-
-            let status = response.status();
-            if status == StatusCode::UNAUTHORIZED || status == StatusCode::FORBIDDEN {
-                crate::metrics::record_failure();
-                return Err(ProviderError::Configuration(
-                    "GitHub integration token is invalid or lacks required scopes".to_string(),
-                ));
-            }
-            if !status.is_success() {
-                crate::metrics::record_failure();
-                let body = response
-                    .text()
-                    .await
-                    .unwrap_or_else(|_| "<unreadable body>".to_string());
-                return Err(ProviderError::Request(format!(
-                    "GitHub API returned {status}: {body}"
-                )));
-            }
-
-            let link = response
-                .headers()
-                .get(reqwest::header::LINK)
-                .and_then(|value| value.to_str().ok())
-                .map(str::to_owned);
-            let page_items = response
-                .json::<Vec<T>>()
-                .await
-                .map_err(|error| ProviderError::Response(error.to_string()))?;
-            items.extend(page_items);
-            next_url = parse_next_link(link.as_deref());
-            crate::metrics::record_success(Duration::from_millis(0));
+async fn run_call<T>(
+    future: impl std::future::Future<Output = sdkwork_open_core::Result<T>>,
+) -> Result<T, ProviderError> {
+    let started = Instant::now();
+    match future.await {
+        Ok(value) => {
+            metrics::record_success(started.elapsed());
+            Ok(value)
         }
-
-        Ok(items)
-    }
-
-    async fn get_json<T: serde::de::DeserializeOwned>(&self, url: &str) -> Result<T, ProviderError> {
-        let started = std::time::Instant::now();
-        let response = self
-            .client
-            .get(url)
-            .header(USER_AGENT, DEFAULT_USER_AGENT)
-            .header(ACCEPT, "application/vnd.github+json")
-            .header(AUTHORIZATION, format!("Bearer {}", self.token))
-            .send()
-            .await
-            .map_err(|error| ProviderError::Request(error.to_string()))?;
-
-        let status = response.status();
-        if status == StatusCode::UNAUTHORIZED || status == StatusCode::FORBIDDEN {
-            crate::metrics::record_failure();
-            return Err(ProviderError::Configuration(
-                "GitHub integration token is invalid or lacks required scopes".to_string(),
-            ));
+        Err(error) => {
+            metrics::record_failure();
+            Err(map_open_libs_error(error, true))
         }
-        if !status.is_success() {
-            crate::metrics::record_failure();
-            let body = response
-                .text()
-                .await
-                .unwrap_or_else(|_| "<unreadable body>".to_string());
-            return Err(ProviderError::Request(format!(
-                "GitHub API returned {status}: {body}"
-            )));
-        }
-
-        let payload = response
-            .json::<T>()
-            .await
-            .map_err(|error| ProviderError::Response(error.to_string()))?;
-
-        tracing::info!(
-            provider = "github",
-            operation = "http_get",
-            status = %status,
-            latency_ms = started.elapsed().as_millis(),
-            "github provider request completed"
-        );
-        crate::metrics::record_success(started.elapsed());
-
-        Ok(payload)
     }
 }
 
@@ -197,22 +94,9 @@ pub fn pat_fallback_allowed() -> bool {
     )
 }
 
-fn parse_next_link(link_header: Option<&str>) -> Option<String> {
-    let header = link_header?;
-    for segment in header.split(',') {
-        let segment = segment.trim();
-        if segment.contains("rel=\"next\"") {
-            let start = segment.find('<')? + 1;
-            let end = segment.find('>')?;
-            return Some(segment[start..end].to_string());
-        }
-    }
-    None
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{parse_next_link, pat_fallback_allowed, GitHubRestProvider};
+    use super::{pat_fallback_allowed, GitHubRestProvider};
 
     static ENV_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
@@ -241,17 +125,6 @@ mod tests {
             std::env::remove_var("SDKWORK_GITHUB_INTEGRATION_PAT");
             std::env::remove_var("SDKWORK_GITHUB_ENVIRONMENT");
         });
-    }
-
-    #[test]
-    fn parse_next_link_extracts_url() {
-        let next = parse_next_link(Some(
-            "<https://api.github.com/user/repos?page=2>; rel=\"next\", <https://api.github.com/user/repos?page=5>; rel=\"last\"",
-        ));
-        assert_eq!(
-            next.as_deref(),
-            Some("https://api.github.com/user/repos?page=2")
-        );
     }
 
     #[test]

@@ -15,8 +15,8 @@ pub struct GitHubCredentialCipher {
 
 impl GitHubCredentialCipher {
     pub fn from_env() -> Result<Self, ProviderError> {
-        let key_material = std::env::var("SDKWORK_GITHUB_CREDENTIAL_ENCRYPTION_KEY")
-            .map_err(|_| {
+        let key_material =
+            std::env::var("SDKWORK_GITHUB_CREDENTIAL_ENCRYPTION_KEY").map_err(|_| {
                 ProviderError::Configuration(
                     "SDKWORK_GITHUB_CREDENTIAL_ENCRYPTION_KEY is not configured".to_string(),
                 )
@@ -44,7 +44,9 @@ impl GitHubCredentialCipher {
         let ciphertext = self
             .cipher
             .encrypt(nonce, plaintext.as_bytes())
-            .map_err(|error| ProviderError::Configuration(format!("encrypt secret failed: {error}")))?;
+            .map_err(|error| {
+                ProviderError::Configuration(format!("encrypt secret failed: {error}"))
+            })?;
 
         let mut payload = Vec::with_capacity(NONCE_LEN + ciphertext.len());
         payload.extend_from_slice(&nonce_bytes);
@@ -53,9 +55,9 @@ impl GitHubCredentialCipher {
     }
 
     pub fn decrypt(&self, encoded: &str) -> Result<String, ProviderError> {
-        let payload = STANDARD
-            .decode(encoded)
-            .map_err(|error| ProviderError::Configuration(format!("invalid secret payload: {error}")))?;
+        let payload = STANDARD.decode(encoded).map_err(|error| {
+            ProviderError::Configuration(format!("invalid secret payload: {error}"))
+        })?;
         if payload.len() <= NONCE_LEN {
             return Err(ProviderError::Configuration(
                 "encrypted secret payload is too short".to_string(),
@@ -65,7 +67,9 @@ impl GitHubCredentialCipher {
         let plaintext = self
             .cipher
             .decrypt(Nonce::from_slice(nonce_bytes), ciphertext)
-            .map_err(|error| ProviderError::Configuration(format!("decrypt secret failed: {error}")))?;
+            .map_err(|error| {
+                ProviderError::Configuration(format!("decrypt secret failed: {error}"))
+            })?;
         String::from_utf8(plaintext)
             .map_err(|error| ProviderError::Configuration(format!("secret utf8 invalid: {error}")))
     }
