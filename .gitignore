@@ -74,3 +74,6 @@ temp/
 !.env.cloud.staging
 !.env.cloud.demo
 !.env.cloud.production
+
+# Local install/build artifacts inside generated SDK trees (not committed)
+sdks/**/generated/server-openapi/pnpm-lock.yaml
